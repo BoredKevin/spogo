@@ -22,6 +22,9 @@ type (
 	Queue               = ispotify.Queue
 	SearchResult        = ispotify.SearchResult
 
+	OpenJamTrack    = ispotify.OpenJamTrack
+	OpenJamSnapshot = ispotify.OpenJamSnapshot
+
 	CookieSource     = icookies.Source
 	FileCookieSource = icookies.FileSource
 )
@@ -29,6 +32,16 @@ type (
 // NewConnectClient constructs a spogo Spotify Connect client.
 func NewConnectClient(opts ConnectOptions) (*ConnectClient, error) {
 	return ispotify.NewConnectClient(opts)
+}
+
+// ParseOpenJamClusterUpdate parses a Spotify Dealer cluster_update payload directly.
+func ParseOpenJamClusterUpdate(payload []byte, nowMs int64) (OpenJamSnapshot, bool) {
+	return ispotify.ParseOpenJamClusterUpdate(payload, nowMs)
+}
+
+// NormalizeSpotifyImageURL converts spotify:image:<id> URIs to HTTPS i.scdn.co URLs.
+func NormalizeSpotifyImageURL(raw string) string {
+	return ispotify.NormalizeSpotifyImageURL(raw)
 }
 
 // StaticCookieSource supplies in-memory sp_dc / sp_t cookies to spogo.
